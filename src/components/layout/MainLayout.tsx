@@ -1,92 +1,45 @@
-import { Link, NavLink, Outlet } from 'react-router'
-import { Sun, Moon } from 'lucide-react'
+import { useEffect } from 'react'
+import { Outlet, useLocation } from 'react-router'
+
+import Navbar from './Navbar'
+import Footer from './Footer'
 import { useTheme } from '../../hooks/useTheme'
 
-const navigation = [
-  { label: 'Home', path: '/' },
-  { label: 'About', path: '/about' },
-  { label: 'Works', path: '/works' },
-  { label: 'Achievements', path: '/achievements' },
-  { label: 'Contact', path: '/contact' },
-]
-
 export default function MainLayout() {
+  // Single source of truth for the theme: the hook is called only here and
+  // its state is passed down, so components never hold competing theme states.
   const { theme, toggleTheme } = useTheme()
+  const location = useLocation()
+
+  // Start each route at the top, unless returning to a saved scroll position.
+  useEffect(() => {
+    const state = location.state as { restoreScrollY?: number } | null
+    const targetTop = typeof state?.restoreScrollY === 'number' ? state.restoreScrollY : 0
+    window.scrollTo({ top: targetTop, left: 0, behavior: 'instant' })
+  }, [location.pathname, location.state])
 
   return (
-    <div className="min-h-screen flex flex-col
-                    bg-background text-foreground
-                    transition-colors duration-300">
+    <div className="flex min-h-dvh flex-col bg-background text-foreground transition-colors duration-(--transition-normal)">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-60
+                   focus:rounded-(--radius-button) focus:bg-primary focus:px-4 focus:py-2
+                   focus:text-sm focus:font-medium focus:text-on-primary"
+      >
+        Skip to content
+      </a>
 
-      {/* Navigation */}
-      <header className="border-b border-border">
-        <div className="max-w-[1280px] mx-auto px-6 py-5
-                        flex flex-wrap items-center
-                        justify-between gap-5">
+      <Navbar theme={theme} onToggleTheme={toggleTheme} />
 
-          <Link
-            to="/"
-            className="font-heading text-2xl font-bold"
-          >
-            af.
-          </Link>
-
-          <nav
-            aria-label="Main navigation"
-            className="flex flex-wrap items-center gap-5"
-          >
-            {navigation.map((item) => (
-              <NavLink
-                key={item.path}
-                to={item.path}
-                end={item.path === '/'}
-                className={({ isActive }) =>
-                  `text-sm transition-colors duration-300 ${
-                    isActive
-                      ? 'text-primary font-semibold'
-                      : 'text-muted hover:text-foreground'
-                  }`
-                }
-              >
-                {item.label}
-              </NavLink>
-            ))}
-          </nav>
-
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={`Switch to ${
-              theme === 'dark' ? 'light' : 'dark'
-            } mode`}
-            className="rounded-xl border border-border
-                       bg-surface p-3
-                       hover:bg-surface-hover
-                       transition-colors duration-300"
-          >
-            {theme === 'dark'
-              ? <Sun size={20} />
-              : <Moon size={20} />}
-          </button>
-
-        </div>
-      </header>
-
-      {/* Page content */}
-      <main className="flex-1 w-full max-w-[1280px]
-                       mx-auto px-6">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="mx-auto w-full max-w-(--container-width) flex-1 px-6 focus:outline-none"
+      >
         <Outlet />
       </main>
 
-      {/* Footer */}
-      <footer className="border-t border-border">
-        <div className="max-w-[1280px] mx-auto
-                        px-6 py-6 text-sm text-muted">
-          © {new Date().getFullYear()} Alexandra Formentera.
-          All rights reserved.
-        </div>
-      </footer>
-
+      <Footer />
     </div>
   )
 }

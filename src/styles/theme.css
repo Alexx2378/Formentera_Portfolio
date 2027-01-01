@@ -4,7 +4,7 @@
    ======================================== */
 
 :root {
-  /* Dark theme colors */
+  /* Dark theme — Obsidian & Charcoal */
   --background: #101318;
   --surface: #1B2028;
   --surface-hover: #242B35;
@@ -13,9 +13,12 @@
   --primary-hover: #B5C7DC;
   --on-primary: #101318;
 
+  --success: #6D937B;
+  --on-success: #101318;
+
   --foreground: #F1F3F5;
   --muted: #959DA8;
-  --border: #303844;
+  --border: #2C3440;
 
   /* Typography */
   --heading-font: "Space Grotesk Variable", sans-serif;
@@ -30,30 +33,33 @@
 
   /* Animations */
   --transition-fast: 150ms;
-  --transition-normal: 300ms;
-  --transition-slow: 500ms;
+  --transition-normal: 280ms;
+  --transition-slow: 450ms;
 
   /* Shadows */
-  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.15);
+  --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.22);
 
   color-scheme: dark;
 }
 
-/* Light theme */
+/* Light theme — Soft Off-White & Deep Charcoal */
 [data-theme="light"] {
   --background: #F5F6F8;
   --surface: #FFFFFF;
-  --surface-hover: #E9EDF2;
+  --surface-hover: #EDF0F4;
 
   --primary: #466383;
   --primary-hover: #354E6A;
   --on-primary: #FFFFFF;
 
-  --foreground: #1A2330;
-  --muted: #606B79;
-  --border: #DCE1E7;
+  --success: #4E755D;
+  --on-success: #FFFFFF;
 
-  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.06);
+  --foreground: #1A2330;
+  --muted: #5B6675;
+  --border: #DCE2E8;
+
+  --shadow-card: 0 8px 28px rgba(26, 35, 48, 0.06);
 
   color-scheme: light;
 }
