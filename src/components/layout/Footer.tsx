@@ -21,7 +21,7 @@ export default function Footer() {
 
   return (
     <footer className="border-t border-border">
-      <div className="mx-auto max-w-(--container-width) px-6 pt-14 pb-8">
+      <div className="mx-auto max-w-(--container-width) px-4 pt-12 pb-8 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-12">
           {/* Branding */}
           <div className="md:col-span-6">
@@ -33,10 +33,7 @@ export default function Footer() {
               {siteConfig.name}
               <span className="text-primary">.</span>
             </Link>
-            <p className="mt-2 text-sm font-medium text-primary">{siteConfig.role}</p>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
-              {siteConfig.summary}
-            </p>
+            <p className="mt-2 max-w-sm text-sm text-muted">{siteConfig.role}</p>
           </div>
 
           {/* Site links */}
@@ -53,7 +50,7 @@ export default function Footer() {
             </ul>
           </nav>
 
-          {/* External / contact links */}
+          {/* Direct links (non-redundant with Navigate) */}
           <div className="md:col-span-3">
             <h2 className={headingClass}>Connect</h2>
             <ul className="mt-4 flex flex-col gap-3">
@@ -83,11 +80,6 @@ export default function Footer() {
                 >
                   {siteConfig.contact.email}
                 </a>
-              </li>
-              <li>
-                <Link to="/contact" className={linkClass}>
-                  Contact Me
-                </Link>
               </li>
             </ul>
           </div>

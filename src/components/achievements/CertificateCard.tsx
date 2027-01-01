@@ -90,13 +90,13 @@ export default function CertificateCard({ item, onPreview }: CertificateCardProp
     </button>
   ) : item.qualificationVisual ? (
     <div
-      className={`work-placeholder relative flex aspect-3/2 w-full flex-col items-center justify-center p-6 text-center ${
+      className={`relative flex aspect-3/2 w-full flex-col items-center justify-center bg-background p-6 text-center ${
         isFeatured
           ? 'border-b border-border lg:aspect-auto lg:h-full lg:min-h-64 lg:border-r lg:border-b-0'
           : 'border-b border-border'
       }`}
     >
-      <span className="flex size-12 items-center justify-center rounded-full border border-primary/35 bg-background/85 text-primary shadow-(--shadow-card)">
+      <span className="flex size-12 items-center justify-center rounded-full border border-accent-text/35 bg-surface text-primary">
         <BadgeCheck size={22} strokeWidth={1.75} aria-hidden="true" />
       </span>
 
@@ -106,15 +106,16 @@ export default function CertificateCard({ item, onPreview }: CertificateCardProp
       <p className="mt-1 text-xs font-medium uppercase tracking-[0.18em] text-primary">
         {item.qualificationVisual.issuerShort}
       </p>
-      <p className="mt-1.5 text-xs text-muted">{item.qualificationVisual.subtitle}</p>
+      <p className="mt-1.5 text-xs text-accent-text">{item.qualificationVisual.subtitle}</p>
     </div>
   ) : null
 
   return (
     <article
       className={`overflow-hidden rounded-(--radius-card) border border-border bg-surface
-                  shadow-(--shadow-card) transition-colors duration-(--transition-normal)
-                  hover:border-primary/45 ${
+                  shadow-(--shadow-card) transition-[border-color,transform] duration-(--transition-normal)
+                  hover:-translate-y-0.5 hover:border-primary/45
+                  motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${
                     isFeatured
                       ? 'grid grid-cols-1 md:col-span-2 lg:grid-cols-12'
                       : 'flex h-full flex-col'

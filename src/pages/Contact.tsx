@@ -37,13 +37,13 @@ export default function Contact() {
   const { contact, github } = siteConfig
 
   return (
-    <section aria-labelledby="contact-heading" className="py-16 md:py-24">
-      <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
+    <section aria-labelledby="contact-heading" className="py-12 md:py-20">
+      <div className="grid items-start gap-10 sm:gap-12 lg:grid-cols-12 lg:items-stretch lg:gap-16">
         {/* Left column: Status, introduction & direct contact links */}
         <motion.div
-          initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+          initial={reduceMotion ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={reduceMotion ? { duration: 0 } : { ...revealTransition, duration: 0.55 }}
+          transition={reduceMotion ? { duration: 0 } : { ...revealTransition, duration: 0.45 }}
           className="lg:col-span-5"
         >
           {/* Subtle availability indicator */}
@@ -54,19 +54,19 @@ export default function Contact() {
 
           <h1
             id="contact-heading"
-            className="mt-6 font-heading text-4xl font-semibold tracking-tight text-foreground sm:text-5xl"
+            className="mt-5 font-heading text-[length:var(--text-page-title)] font-semibold leading-[1.12] tracking-tight text-foreground"
           >
             Let&apos;s work together.
           </h1>
 
-          <p className="mt-5 text-base leading-relaxed text-muted">
+          <p className="mt-4 text-base leading-relaxed text-muted">
             Have an opportunity, a project in mind, or simply want to connect? I&apos;d love to hear
             from you.
           </p>
 
-          <ul className="mt-10 divide-y divide-border border-y border-border">
+          <ul className="mt-9 divide-y divide-border border-y border-border">
             {/* Email + Copy */}
-            <li className="group flex items-start justify-between gap-3 py-4">
+            <li className="group flex flex-col gap-3 py-4 sm:flex-row sm:items-start sm:justify-between">
               <div className="flex min-w-0 items-start gap-3.5">
                 <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-(--radius-button) border border-border bg-surface text-primary transition-colors duration-(--transition-fast) group-hover:border-primary/45">
                   <Mail size={16} strokeWidth={1.75} aria-hidden="true" />
@@ -88,9 +88,9 @@ export default function Contact() {
                 type="button"
                 onClick={handleCopyEmail}
                 aria-label="Copy email address"
-                className="mt-1 inline-flex shrink-0 items-center gap-1.5 rounded-(--radius-button) border border-border
+                className="inline-flex min-h-9 w-fit shrink-0 items-center gap-1.5 rounded-(--radius-button) border border-border
                            px-2.5 py-1.5 text-xs font-medium text-muted transition-colors duration-(--transition-fast)
-                           hover:border-primary/50 hover:text-foreground focus-visible:outline-offset-2"
+                           hover:border-primary/50 hover:text-foreground focus-visible:outline-offset-2 sm:mt-1"
               >
                 {copiedEmail ? (
                   <>
@@ -189,7 +189,7 @@ export default function Contact() {
           transition={
             reduceMotion ? { duration: 0 } : { ...revealTransition, duration: 0.6, delay: 0.1 }
           }
-          className="lg:col-span-7"
+          className="flex flex-col lg:col-span-7"
         >
           <ContactForm />
         </motion.div>

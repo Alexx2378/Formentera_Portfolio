@@ -63,7 +63,7 @@ export default function CategoryFilter({
       <div
         role="tablist"
         aria-label="Filter works by category"
-        className="-mx-6 flex gap-1 overflow-x-auto px-6 py-1 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden"
+        className="-mx-4 flex gap-1.5 overflow-x-auto px-4 py-1 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden"
       >
         {options.map((option, index) => {
           const isSelected = option.id === value
@@ -82,7 +82,7 @@ export default function CategoryFilter({
               tabIndex={isSelected ? 0 : -1}
               onClick={() => onChange(option.id)}
               onKeyDown={(event) => handleKeyDown(event, index)}
-              className={`relative shrink-0 rounded-full px-4 py-2 text-sm font-medium whitespace-nowrap
+              className={`relative min-h-10 shrink-0 rounded-full px-4 py-2 text-sm font-medium whitespace-nowrap
                           transition-colors duration-(--transition-fast) focus-visible:outline-offset-2
                           ${isSelected ? 'text-on-primary' : 'text-muted hover:bg-surface hover:text-foreground'}`}
             >

@@ -1,6 +1,6 @@
 import type { MouseEvent } from 'react'
 import { Link, useNavigate } from 'react-router'
-import { ArrowUpRight, Images, Layers } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 
 import { getGraphicCollectionPath, type WorkFilter } from '../../data/works'
 import type { GraphicCollection } from '../../types/work'
@@ -37,7 +37,6 @@ export default function GraphicCollectionCard({
   const navigate = useNavigate()
   const path = getGraphicCollectionPath(collection.slugPath)
   const metaLabel = formatCollectionMeta(collection)
-  const hasSubcollections = collection.subcollections.length > 0
 
   function handleClick(event: MouseEvent<HTMLAnchorElement>) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
@@ -47,6 +46,7 @@ export default function GraphicCollectionCard({
     const state: WorksLocationState = {
       fromFilter: activeFilter,
       restoreScrollY: window.scrollY,
+      activeCollectionSlug: collection.slugPath,
     }
     navigate(path, { state })
   }
@@ -57,7 +57,9 @@ export default function GraphicCollectionCard({
         to={path}
         onClick={handleClick}
         aria-label={`Open ${collection.title} (${metaLabel})`}
-        className="group block rounded-(--radius-card) focus-visible:outline-offset-4"
+        className="group block rounded-(--radius-card) transition-transform duration-(--transition-normal)
+                   hover:-translate-y-0.5 focus-visible:outline-offset-4
+                   motion-reduce:transition-none motion-reduce:hover:translate-y-0"
       >
         {/* Subtle layered-album depth behind the cover image */}
         <div className="relative pt-2.5">
@@ -84,20 +86,6 @@ export default function GraphicCollectionCard({
               zoomOnHover
               className="border-border/80 transition-colors duration-(--transition-normal) group-hover:border-primary/50"
             />
-
-            {/* Subtle gallery indicator badge */}
-            <span
-              className="pointer-events-none absolute top-3 right-3 inline-flex items-center gap-1.5
-                         rounded-full border border-border/80 bg-background/85 px-2.5 py-1 text-xs
-                         font-medium tabular-nums text-foreground backdrop-blur-sm"
-            >
-              {hasSubcollections ? (
-                <Layers size={13} strokeWidth={1.75} aria-hidden="true" />
-              ) : (
-                <Images size={13} strokeWidth={1.75} aria-hidden="true" />
-              )}
-              {collection.totalArtworks}
-            </span>
           </div>
         </div>
 

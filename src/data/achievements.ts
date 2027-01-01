@@ -53,7 +53,7 @@ export const certifications: readonly AchievementItem[] = [
     examineeName: 'Alexandra Santillan Formentera',
     examineeNumber: 'IP4700234',
     description:
-      'Successfully passed the PhilNITS Information Technology Passport examination, demonstrating foundational knowledge in information technology, business strategy, and IT management.',
+      'Passed the national IT Passport technical examination covering IT fundamentals, business strategy, and IT management.',
     verificationUrl: 'https://philnits.org/passers-ip/',
     verificationLabel: 'View Official Passers List',
     verificationNote:
@@ -72,7 +72,7 @@ export const certifications: readonly AchievementItem[] = [
     title: 'CCNA: Switching, Routing, and Wireless Essentials',
     issuer: 'Cisco Networking Academy',
     institution: 'University of Cebu',
-    credentialType: 'Course Certificate of Completion',
+    credentialType: 'Certificate of Completion',
     date: '07 Jan 2026',
     certificateImage: {
       src: '/images/certificates/cover_ciscorouting.png',
@@ -90,7 +90,7 @@ export const certifications: readonly AchievementItem[] = [
     title: 'CCNA: Introduction to Networks',
     issuer: 'Cisco Networking Academy',
     institution: 'University of Cebu',
-    credentialType: 'Course Certificate of Completion',
+    credentialType: 'Certificate of Completion',
     date: '23 May 2025',
     certificateImage: {
       src: '/images/certificates/cover_ciscointro.png',

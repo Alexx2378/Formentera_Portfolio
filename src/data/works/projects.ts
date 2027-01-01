@@ -61,18 +61,40 @@ export const works: readonly Work[] = [
       'LuminaGrid: An IoT-Based Smart Streetlight Monitoring and Fault Detection System via GSM Network for Local Government Units in Cebu City.',
     categories: ['frontend', 'ui-ux'],
     domainLabels: ['IoT'],
+    year: 2026,
     context: 'Collaborative Capstone Project',
+    institution: 'University of Cebu – Main',
     summary:
-      'An IoT-based smart streetlight monitoring and fault detection system designed to help local government units monitor streetlight conditions, electrical performance, fault alerts, and maintenance operations through a centralized web dashboard.',
-    overview:
-      'LuminaGrid is a collaborative capstone project developed for local government units in Cebu City. The system connects ESP32-based streetlight nodes over a GSM network to a centralized web dashboard, helping operators monitor streetlight conditions, electrical performance, fault alerts, and maintenance operations.',
-    role: 'Frontend Developer & UI/UX Designer (Collaborative Capstone Project)',
+      'An IoT-enabled web dashboard helping local government units in Cebu City monitor streetlight conditions, detect faults, track energy consumption, and manage maintenance operations.',
+    overviewParagraphs: [
+      'LuminaGrid is a collaborative capstone project designed to help local government units in Cebu City monitor streetlight conditions, detect faults, track energy consumption, and manage maintenance operations through an IoT-enabled web dashboard.',
+      'As the frontend developer, I focused on designing and developing intuitive user interfaces, improving dashboard usability, maintaining visual consistency, and collaborating with backend and IoT developers to integrate system functionalities into a cohesive user experience.',
+    ],
+    role: 'Frontend Developer and UI/UX Designer',
     contributions: [
-      'Frontend development of the centralized web monitoring dashboard',
-      'Dashboard interface design and structured visual hierarchy',
-      'UI/UX improvements for clear fault alerts, map visibility, and navigation flows',
-      'Visual consistency across streetlight monitoring, energy analytics, and maintenance views',
-      'User interaction refinement and responsive layout behavior',
+      'Frontend interface design and development',
+      'Dashboard layouts and visual hierarchy',
+      'Navigation and user interaction improvements',
+      'Consistent interface components and styling',
+      'UI/UX improvements across system modules',
+      'Collaboration with backend and IoT developers',
+    ],
+    teamRoles: [
+      {
+        area: 'Frontend Development',
+        summary: 'My role, focusing on interface development and UI/UX.',
+        isMyRole: true,
+      },
+      {
+        area: 'Backend Development',
+        summary:
+          'Team members responsible for database integration, authentication, and system logic.',
+      },
+      {
+        area: 'IoT Development',
+        summary:
+          'Team members responsible for hardware, sensors, microcontrollers, and GSM connectivity.',
+      },
     ],
     cover: {
       src: '/images/projects/luminagrid/luminagrid_cover.png',
@@ -84,22 +106,27 @@ export const works: readonly Work[] = [
     highlights: [
       'Centralized web dashboard for real-time streetlight monitoring and operational overview',
       'Interactive Leaflet.js map displaying streetlight locations and live status indicators',
-      'Automated fault detection and real-time alert tracking via ESP32 and GSM Network',
+      'Automated fault detection and alert tracking integrated with GSM-connected streetlight nodes',
       'Electrical performance monitoring and energy analytics views',
       'Maintenance management workflows supporting local government unit operations',
       'Role-based interfaces backed by Firebase Authentication and Firebase Realtime Database',
     ],
-    tools: [
-      'HTML',
-      'CSS',
-      'JavaScript',
-      'Firebase Realtime Database',
+    tools: ['HTML', 'CSS', 'JavaScript', 'Leaflet.js'],
+    systemTools: [
       'Firebase Authentication',
-      'Leaflet.js',
+      'Firebase Realtime Database',
+      'Node.js',
       'ESP32',
-      'GSM Network',
+      'GSM connectivity',
     ],
-    links: [],
+    links: [
+      {
+        label: 'View GitHub Repository',
+        href: 'https://github.com/Wootsername/LuminaGrid',
+        type: 'repository',
+      },
+    ],
+    repositoryNote: 'Collaborative capstone project repository',
     gallery: [
       {
         src: '/images/projects/luminagrid/luminagrid_cover.png',

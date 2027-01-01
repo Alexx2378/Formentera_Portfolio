@@ -16,7 +16,7 @@ interface ProjectLinksProps {
   className?: string
 }
 
-/** External project links (repository, live demo, prototype). */
+/** External project links (repository, live demo, prototype) with diagonal arrow hover cue. */
 export default function ProjectLinks({
   links,
   emphasizeFirst = false,
@@ -25,10 +25,11 @@ export default function ProjectLinks({
   if (links.length === 0) return null
 
   return (
-    <ul className={`flex flex-wrap gap-2 ${className}`}>
+    <ul className={`flex flex-wrap gap-2.5 ${className}`}>
       {links.map((link, index) => {
         const Icon = linkIcons[link.type]
         const isPrimary = emphasizeFirst && index === 0
+        const showDiagonalArrow = link.type === 'repository' || link.type === 'live'
 
         return (
           <li key={link.href}>
@@ -36,17 +37,26 @@ export default function ProjectLinks({
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
-              className={`inline-flex items-center gap-2 rounded-(--radius-button) px-3.5 py-2 text-sm font-medium
-                          transition-colors duration-(--transition-fast) focus-visible:outline-offset-2
-                          active:scale-[0.98]
+              className={`group/link inline-flex items-center gap-2 rounded-(--radius-button) px-4 py-2 text-sm font-medium
+                          transition-[background-color,border-color,color,transform] duration-(--transition-fast)
+                          hover:-translate-y-0.5 focus-visible:outline-offset-2 active:scale-[0.98]
+                          motion-reduce:transition-none motion-reduce:hover:translate-y-0
                           ${
                             isPrimary
                               ? 'bg-primary text-on-primary hover:bg-primary-hover'
-                              : 'border border-border text-foreground hover:border-primary/50 hover:bg-surface'
+                              : 'border border-border bg-surface text-foreground hover:border-primary/50 hover:bg-surface-hover'
                           }`}
             >
               <Icon size={16} strokeWidth={1.75} aria-hidden="true" />
-              {link.label}
+              <span>{link.label}</span>
+              {showDiagonalArrow && (
+                <ArrowUpRight
+                  size={15}
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                  className="transition-transform duration-(--transition-fast) group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover/link:translate-x-0 motion-reduce:group-hover/link:translate-y-0"
+                />
+              )}
               <span className="sr-only">(opens in a new tab)</span>
             </a>
           </li>

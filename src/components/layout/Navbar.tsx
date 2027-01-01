@@ -80,7 +80,7 @@ export default function Navbar({ theme, onToggleTheme }: NavbarProps) {
                         : 'border-transparent bg-background/50'
                     }`}
       >
-        <div className="mx-auto flex h-16 max-w-(--container-width) items-center justify-between gap-6 px-6">
+        <div className="mx-auto flex h-16 max-w-(--container-width) items-center justify-between gap-4 px-4 sm:gap-6 sm:px-6 lg:px-8">
           {/* Brand */}
           <Link
             to="/"
@@ -202,7 +202,7 @@ export default function Navbar({ theme, onToggleTheme }: NavbarProps) {
               className="absolute inset-x-0 top-full border-b border-border bg-background md:hidden"
             >
               <LayoutGroup id="mobile-nav">
-                <ul className="mx-auto flex max-w-(--container-width) flex-col gap-1 px-6 py-4">
+                <ul className="mx-auto flex max-w-(--container-width) flex-col gap-1 px-4 py-4 sm:px-6">
                   {navigationItems.map((item, index) => (
                     <motion.li
                       key={item.path}

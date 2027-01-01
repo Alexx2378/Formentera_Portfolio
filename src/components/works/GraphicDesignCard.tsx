@@ -60,12 +60,9 @@ export default function GraphicDesignCard({
         </div>
 
         <figcaption className="mt-2.5 flex items-start justify-between gap-3 px-0.5">
-          <div className="min-w-0">
-            <p className="truncate font-heading text-sm font-medium text-foreground transition-colors duration-(--transition-fast) group-hover:text-primary sm:text-base">
-              {work.title}
-            </p>
-            <p className="mt-0.5 truncate text-xs text-muted">{work.medium}</p>
-          </div>
+          <p className="min-w-0 truncate font-heading text-sm font-medium text-foreground transition-colors duration-(--transition-fast) group-hover:text-primary">
+            {work.title}
+          </p>
           {work.isPlaceholder && <PlaceholderBadge className="shrink-0" />}
         </figcaption>
       </button>

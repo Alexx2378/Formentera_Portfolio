@@ -6,8 +6,8 @@ import { ArrowLeft, ChevronRight, Images, Layers } from 'lucide-react'
 import { getGraphicCollectionPath, getGraphicCollectionTrail } from '../data/works'
 import { getWorksPath, revealTransition, type WorksLocationState } from '../utils/works'
 import ImageLightbox from '../components/ui/ImageLightbox'
+import ArtworkCarousel from '../components/works/ArtworkCarousel'
 import GraphicCollectionCard from '../components/works/GraphicCollectionCard'
-import GraphicDesignCard from '../components/works/GraphicDesignCard'
 
 export default function GraphicCollectionDetail() {
   const { '*': collectionPath } = useParams()
@@ -22,15 +22,17 @@ export default function GraphicCollectionDetail() {
   const trail = getGraphicCollectionTrail(collectionPath)
   const collection = trail[trail.length - 1]
   const parentCollection = trail.length > 1 ? trail[trail.length - 2] : undefined
+  const topCollectionSlug = trail[0]?.slugPath
 
   const backPath = parentCollection
     ? getGraphicCollectionPath(parentCollection.slugPath)
     : worksReturnPath
-  const backLabel = parentCollection ? `Back to ${parentCollection.title}` : 'Back to Graphic Design'
-  const backState: WorksLocationState | undefined =
-    state?.restoreScrollY !== undefined
-      ? { fromFilter, restoreScrollY: state.restoreScrollY }
-      : { fromFilter }
+  const backLabel = parentCollection ? `Back to ${parentCollection.title}` : 'Back to Collections'
+  const backState: WorksLocationState = {
+    fromFilter,
+    ...(state?.restoreScrollY !== undefined ? { restoreScrollY: state.restoreScrollY } : {}),
+    ...(topCollectionSlug ? { activeCollectionSlug: topCollectionSlug } : {}),
+  }
 
   const handleCloseLightbox = useCallback(() => setLightboxIndex(null), [])
   const handleNavigateLightbox = useCallback((index: number) => setLightboxIndex(index), [])
@@ -52,7 +54,7 @@ export default function GraphicCollectionDetail() {
                      duration-(--transition-fast) hover:border-primary/50 hover:bg-surface"
         >
           <ArrowLeft size={16} strokeWidth={1.75} aria-hidden="true" />
-          Back to Graphic Design
+          Back to Collections
         </Link>
       </section>
     )
@@ -64,7 +66,7 @@ export default function GraphicCollectionDetail() {
   return (
     <motion.article
       key={collection.slugPath}
-      initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+      initial={reduceMotion ? false : { opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={reduceMotion ? { duration: 0 } : revealTransition}
       className="py-12 md:py-20"
@@ -98,6 +100,7 @@ export default function GraphicCollectionDetail() {
             <li>
               <Link
                 to="/works?category=graphic-design"
+                state={topCollectionSlug ? { activeCollectionSlug: topCollectionSlug } : undefined}
                 className="rounded-sm transition-colors duration-(--transition-fast) hover:text-foreground"
               >
                 Graphic Design
@@ -129,16 +132,11 @@ export default function GraphicCollectionDetail() {
       </div>
 
       {/* Collection header */}
-      <header className="mt-8 border-b border-border pb-8">
+      <header className="mt-8 border-b border-border pb-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="text-xs font-medium uppercase tracking-[0.14em] text-primary">
-              {parentCollection ? parentCollection.title : 'Graphic Design'}
-            </p>
-            <h1 className="mt-3 font-heading text-3xl font-semibold tracking-tight text-foreground sm:text-5xl">
-              {collection.title}
-            </h1>
-          </div>
+          <h1 className="font-heading text-[length:var(--text-page-title)] font-semibold leading-[1.12] tracking-tight text-foreground">
+            {collection.title}
+          </h1>
 
           <div className="flex flex-wrap items-center gap-2">
             {hasSubcollections && (
@@ -162,7 +160,7 @@ export default function GraphicCollectionDetail() {
         <section
           aria-labelledby={hasDirectArtworks ? 'subcollections-heading' : undefined}
           aria-label={!hasDirectArtworks ? `${collection.title} subcollections` : undefined}
-          className="mt-12"
+          className="mt-10"
         >
           {hasDirectArtworks && (
             <h2
@@ -185,12 +183,12 @@ export default function GraphicCollectionDetail() {
         </section>
       )}
 
-      {/* Direct artworks in this folder (Main Poster displayed first) */}
+      {/* Direct artworks carousel (Main Poster displayed first, full-screen lightbox on click) */}
       {hasDirectArtworks && (
         <section
           aria-labelledby={hasSubcollections ? 'artworks-heading' : undefined}
-          aria-label={!hasSubcollections ? `${collection.title} gallery` : undefined}
-          className="mt-12"
+          aria-label={!hasSubcollections ? `${collection.title} artworks` : undefined}
+          className="mt-10"
         >
           {hasSubcollections && (
             <h2
@@ -201,20 +199,16 @@ export default function GraphicCollectionDetail() {
             </h2>
           )}
 
-          <div className="columns-1 gap-7 sm:columns-2 lg:columns-3">
-            {collection.items.map((artwork, index) => (
-              <GraphicDesignCard
-                key={artwork.slug}
-                work={artwork}
-                showMainPosterBadge={index === 0 && collection.hasMainPoster}
-                onOpen={() => setLightboxIndex(index)}
-              />
-            ))}
-          </div>
+          <ArtworkCarousel
+            key={collection.slugPath}
+            items={collection.items}
+            hasMainPoster={collection.hasMainPoster}
+            onOpenFullscreen={(index) => setLightboxIndex(index)}
+          />
         </section>
       )}
 
-      {/* Shared accessible lightbox */}
+      {/* Shared accessible full-screen lightbox */}
       <ImageLightbox
         items={collection.items}
         activeIndex={lightboxIndex}

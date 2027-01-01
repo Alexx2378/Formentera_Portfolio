@@ -57,15 +57,15 @@ function validate(values: FormValues): FormErrors {
 }
 
 const inputBaseClass =
-  'w-full rounded-(--radius-button) border bg-background px-4 py-3 text-sm text-foreground ' +
+  'w-full rounded-(--radius-button) border bg-background px-4 py-3 text-base text-foreground sm:text-sm ' +
   'placeholder:text-muted/65 transition-[border-color,box-shadow] duration-(--transition-fast) ' +
   'focus:outline-none focus:ring-2'
 
 function getInputClass(hasError: boolean): string {
   return `${inputBaseClass} ${
     hasError
-      ? 'border-primary focus:border-primary focus:ring-primary/25'
-      : 'border-border hover:border-primary/40 focus:border-primary focus:ring-primary/20'
+      ? 'border-error focus:border-error focus:ring-error/25'
+      : 'border-border hover:border-primary/50 focus:border-focus-ring focus:ring-focus-ring/20'
   }`
 }
 
@@ -174,8 +174,8 @@ export default function ContactForm() {
     status === 'submitting' ? 'submitting' : status === 'success' ? 'success' : 'idle'
 
   return (
-    <div className="rounded-(--radius-card) border border-border bg-surface p-6 shadow-(--shadow-card) sm:p-8">
-      <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
+    <div className="flex h-full flex-col rounded-(--radius-card) border border-border bg-surface p-6 shadow-(--shadow-card) sm:p-8">
+      <form onSubmit={handleSubmit} noValidate className="flex flex-1 flex-col gap-5">
         <div className="grid gap-5 sm:grid-cols-2">
           {/* Full Name */}
           <div className="flex flex-col gap-2">
@@ -197,7 +197,7 @@ export default function ContactForm() {
               className={getInputClass(Boolean(errors.name))}
             />
             {errors.name && (
-              <p id={`${nameId}-error`} role="alert" className="text-xs font-medium text-primary">
+              <p id={`${nameId}-error`} role="alert" className="text-xs font-medium text-error">
                 {errors.name}
               </p>
             )}
@@ -223,7 +223,7 @@ export default function ContactForm() {
               className={getInputClass(Boolean(errors.email))}
             />
             {errors.email && (
-              <p id={`${emailId}-error`} role="alert" className="text-xs font-medium text-primary">
+              <p id={`${emailId}-error`} role="alert" className="text-xs font-medium text-error">
                 {errors.email}
               </p>
             )}
@@ -249,14 +249,14 @@ export default function ContactForm() {
             className={getInputClass(Boolean(errors.subject))}
           />
           {errors.subject && (
-            <p id={`${subjectId}-error`} role="alert" className="text-xs font-medium text-primary">
+            <p id={`${subjectId}-error`} role="alert" className="text-xs font-medium text-error">
               {errors.subject}
             </p>
           )}
         </div>
 
         {/* Message */}
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-1 flex-col gap-2">
           <label htmlFor={messageId} className="text-sm font-medium text-foreground">
             Message <span className="text-primary" aria-hidden="true">*</span>
           </label>
@@ -271,10 +271,10 @@ export default function ContactForm() {
             aria-invalid={Boolean(errors.message)}
             aria-describedby={errors.message ? `${messageId}-error` : undefined}
             disabled={isSubmitting}
-            className={`${getInputClass(Boolean(errors.message))} resize-y`}
+            className={`${getInputClass(Boolean(errors.message))} min-h-36 flex-1 resize-y`}
           />
           {errors.message && (
-            <p id={`${messageId}-error`} role="alert" className="text-xs font-medium text-primary">
+            <p id={`${messageId}-error`} role="alert" className="text-xs font-medium text-error">
               {errors.message}
             </p>
           )}
@@ -316,13 +316,13 @@ export default function ContactForm() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
               transition={{ duration: reduceMotion ? 0 : 0.2 }}
-              className="flex items-start gap-3 rounded-(--radius-button) border border-border bg-background/80 p-4 text-sm text-foreground"
+              className="flex items-start gap-3 rounded-(--radius-button) border border-error/45 bg-background/80 p-4 text-sm text-foreground"
             >
               <Info
                 size={18}
                 strokeWidth={1.75}
                 aria-hidden="true"
-                className="mt-0.5 shrink-0 text-primary"
+                className="mt-0.5 shrink-0 text-error"
               />
               <div>
                 <p className="font-medium">Message could not be sent.</p>
@@ -346,13 +346,13 @@ export default function ContactForm() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
               transition={{ duration: reduceMotion ? 0 : 0.2 }}
-              className="flex items-start gap-3 rounded-(--radius-button) border border-border bg-background/80 p-4 text-sm text-foreground"
+              className="flex items-start gap-3 rounded-(--radius-button) border border-warning/45 bg-background/80 p-4 text-sm text-foreground"
             >
               <Info
                 size={18}
                 strokeWidth={1.75}
                 aria-hidden="true"
-                className="mt-0.5 shrink-0 text-primary"
+                className="mt-0.5 shrink-0 text-warning"
               />
               <div>
                 <p className="font-medium">Online form delivery is not connected yet.</p>
@@ -374,19 +374,9 @@ export default function ContactForm() {
           )}
         </AnimatePresence>
 
-        {/* Interactive Send Message button + direct email alternative */}
-        <div className="mt-1 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        {/* Interactive Send Message button */}
+        <div className="mt-1">
           <SendMessageButton state={buttonState} />
-
-          <p className="text-xs leading-relaxed text-muted">
-            Or email{' '}
-            <a
-              href={`mailto:${siteConfig.contact.email}`}
-              className="break-all font-medium text-foreground underline decoration-border underline-offset-4 transition-colors duration-(--transition-fast) hover:text-primary hover:decoration-primary"
-            >
-              {siteConfig.contact.email}
-            </a>
-          </p>
         </div>
       </form>
     </div>

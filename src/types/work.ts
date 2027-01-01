@@ -41,6 +41,13 @@ export interface ProcessStep {
   description: string
 }
 
+export interface TeamRoleItem {
+  area: string
+  summary: string
+  /** Highlights Alexandra's specific role within a collaborative project. */
+  isMyRole?: boolean
+}
+
 interface BaseWork {
   /** Unique, URL-safe identifier. Also used for detail page routes. */
   slug: string
@@ -64,18 +71,28 @@ export interface CaseStudyWork extends BaseWork {
   fullTitle?: string
   summary: string
   cover?: WorkImage
-  /** Short context line, e.g. 'Collaborative Capstone Project' or university/org. */
+  /** Short context line, e.g. 'Collaborative Capstone Project'. */
   context?: string
+  /** Institution or organization associated with the project. */
+  institution?: string
   /** Optional additional domain labels shown alongside primary categories (e.g. 'IoT'). */
   domainLabels?: readonly string[]
+  /** Primary (frontend/design) technologies used by Alexandra. */
   tools: readonly string[]
+  /** Overall system technologies when distinct from frontend responsibilities. */
+  systemTools?: readonly string[]
   links: readonly ProjectLink[]
+  /** Optional note clarifying collaborative repository ownership. */
+  repositoryNote?: string
   /** Short stage labels shown on UI/UX cards, e.g. ['Research', 'Wireframes']. */
   stages?: readonly string[]
   overview?: string
+  /** Multi-paragraph overview shown on the detail page. */
+  overviewParagraphs?: readonly string[]
   problem?: string
   role?: string
   contributions?: readonly string[]
+  teamRoles?: readonly TeamRoleItem[]
   highlights?: readonly string[]
   process?: readonly ProcessStep[]
   gallery?: readonly WorkImage[]

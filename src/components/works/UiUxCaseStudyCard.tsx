@@ -35,8 +35,10 @@ export default function UiUxCaseStudyCard({ work, activeFilter }: UiUxCaseStudyC
 
   return (
     <article
-      className="group flex flex-col overflow-hidden rounded-(--radius-card) border border-border bg-surface
-                 transition-colors duration-(--transition-normal) hover:border-primary/40"
+      className="group flex h-full flex-col overflow-hidden rounded-(--radius-card) border border-border bg-surface
+                 transition-[border-color,transform,box-shadow] duration-(--transition-normal)
+                 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-(--shadow-card)
+                 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
     >
       {work.isPlaceholder ? (
         imageFrame

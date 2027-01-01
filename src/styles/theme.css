@@ -1,24 +1,40 @@
 /* ========================================
    PORTFOLIO DESIGN SYSTEM
-   Theme: Obsidian & Steel Blue
+   Official Palette:
+   - Midnight Navy: #02253D
+   - Slate Blue:    #2F496E
+   - Dusty Blue:    #94AFC9
+   - Warm Taupe:    #C2B2A3
+   - Soft Ivory:    #F8F7F3
    ======================================== */
 
 :root {
-  /* Dark theme — Obsidian & Charcoal */
-  --background: #101318;
-  --surface: #1B2028;
-  --surface-hover: #242B35;
+  /* Dark mode — Midnight Navy base with blended Slate Blue surfaces */
+  --background: #02253D;
+  --foreground: #F8F7F3;
+  --surface: #0C304B;
+  --surface-hover: #153C5B;
 
-  --primary: #91A9C4;
-  --primary-hover: #B5C7DC;
-  --on-primary: #101318;
+  --primary: #94AFC9;
+  --primary-hover: #AEC4D9;
+  --on-primary: #02253D;
 
-  --success: #6D937B;
-  --on-success: #101318;
+  --secondary: #2F496E;
+  --muted: #94AFC9;
+  --accent: #C2B2A3;
+  --accent-text: #C2B2A3;
+  --portrait-bg: #2F496E;
+  --portrait-accent: #94AFC9;
+  --border: #1F405F;
+  --focus-ring: #94AFC9;
 
-  --foreground: #F1F3F5;
-  --muted: #959DA8;
-  --border: #2C3440;
+  /* Semantic status colors (WCAG AA compliant) */
+  --success: #6FA387;
+  --on-success: #02253D;
+  --warning: #D6A962;
+  --on-warning: #02253D;
+  --error: #E07A7A;
+  --on-error: #02253D;
 
   /* Typography */
   --heading-font: "Space Grotesk Variable", sans-serif;
@@ -27,39 +43,55 @@
   /* Layout */
   --container-width: 1280px;
 
+  /* Fluid typography scale */
+  --text-hero: clamp(2.25rem, 4.6vw + 1rem, 4rem);
+  --text-page-title: clamp(1.875rem, 3.2vw + 0.9rem, 3.125rem);
+  --text-section-title: clamp(1.5rem, 2vw + 0.85rem, 2.25rem);
+
   /* Border radius */
   --radius-button: 10px;
   --radius-card: 16px;
 
   /* Animations */
-  --transition-fast: 150ms;
-  --transition-normal: 280ms;
-  --transition-slow: 450ms;
+  --transition-fast: 160ms;
+  --transition-normal: 260ms;
+  --transition-slow: 420ms;
 
   /* Shadows */
-  --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.22);
+  --shadow-card: 0 10px 30px rgba(1, 18, 31, 0.32);
 
   color-scheme: dark;
 }
 
-/* Light theme — Soft Off-White & Deep Charcoal */
+/* Light mode — Soft Ivory base with White elevated surfaces and Midnight Navy ink */
 [data-theme="light"] {
-  --background: #F5F6F8;
+  --background: #F8F7F3;
+  --foreground: #02253D;
   --surface: #FFFFFF;
-  --surface-hover: #EDF0F4;
+  --surface-hover: #F1EFE9;
 
-  --primary: #466383;
-  --primary-hover: #354E6A;
-  --on-primary: #FFFFFF;
+  --primary: #2F496E;
+  --primary-hover: #213857;
+  --on-primary: #F8F7F3;
 
-  --success: #4E755D;
-  --on-success: #FFFFFF;
+  --secondary: #94AFC9;
+  --muted: #2F496E;
+  --accent: #C2B2A3;
+  --accent-text: #2F496E;
+  --portrait-bg: #94AFC9;
+  --portrait-accent: #C2B2A3;
+  --border: #DDD7CE;
+  --focus-ring: #2F496E;
 
-  --foreground: #1A2330;
-  --muted: #5B6675;
-  --border: #DCE2E8;
+  /* Semantic status colors (WCAG AA compliant) */
+  --success: #3B6E52;
+  --on-success: #F8F7F3;
+  --warning: #9A6B22;
+  --on-warning: #F8F7F3;
+  --error: #B84242;
+  --on-error: #F8F7F3;
 
-  --shadow-card: 0 8px 28px rgba(26, 35, 48, 0.06);
+  --shadow-card: 0 8px 28px rgba(2, 37, 61, 0.06);
 
   color-scheme: light;
 }

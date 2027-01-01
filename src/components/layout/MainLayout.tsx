@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router'
+import { motion, useReducedMotion } from 'motion/react'
 
 import Navbar from './Navbar'
 import Footer from './Footer'
@@ -10,6 +11,7 @@ export default function MainLayout() {
   // its state is passed down, so components never hold competing theme states.
   const { theme, toggleTheme } = useTheme()
   const location = useLocation()
+  const reduceMotion = useReducedMotion()
 
   // Start each route at the top, unless returning to a saved scroll position.
   useEffect(() => {
@@ -34,9 +36,18 @@ export default function MainLayout() {
       <main
         id="main-content"
         tabIndex={-1}
-        className="mx-auto w-full max-w-(--container-width) flex-1 px-6 focus:outline-none"
+        className="mx-auto w-full max-w-(--container-width) flex-1 px-4 focus:outline-none sm:px-6 lg:px-8"
       >
-        <Outlet />
+        <motion.div
+          key={location.pathname}
+          initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={
+            reduceMotion ? { duration: 0 } : { duration: 0.28, ease: [0.22, 1, 0.36, 1] }
+          }
+        >
+          <Outlet />
+        </motion.div>
       </main>
 
       <Footer />

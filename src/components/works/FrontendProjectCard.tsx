@@ -61,6 +61,12 @@ export default function FrontendProjectCard({ work, activeFilter }: FrontendProj
               <span>{work.context}</span>
             </>
           )}
+          {work.institution && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span>{work.institution}</span>
+            </>
+          )}
           {work.isPlaceholder && <PlaceholderBadge />}
         </div>
 

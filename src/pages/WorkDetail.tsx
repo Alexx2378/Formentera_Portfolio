@@ -52,6 +52,10 @@ export default function WorkDetail() {
   ]
 
   const coverAspectRatio = work.cover ? `${work.cover.width} / ${work.cover.height}` : '16 / 10'
+  const overviewParagraphs =
+    work.overviewParagraphs && work.overviewParagraphs.length > 0
+      ? work.overviewParagraphs
+      : [work.overview ?? work.summary]
 
   const nextWork = getNextCaseStudy(work.slug)
 
@@ -86,6 +90,12 @@ export default function WorkDetail() {
               <span>{work.context}</span>
             </>
           )}
+          {work.institution && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span>{work.institution}</span>
+            </>
+          )}
         </div>
 
         <h1 className="mt-4 font-heading text-3xl font-semibold tracking-tight text-foreground sm:text-5xl">
@@ -98,12 +108,19 @@ export default function WorkDetail() {
           </p>
         )}
 
-        <p className="mt-5 text-base leading-relaxed text-muted sm:text-lg">
-          {work.overview ?? work.summary}
-        </p>
+        <div className="mt-5 space-y-4 text-base leading-relaxed text-muted sm:text-lg">
+          {overviewParagraphs.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
 
         {work.links.length > 0 && (
-          <ProjectLinks links={work.links} emphasizeFirst className="mt-7" />
+          <div className="mt-7 flex flex-col items-start gap-2">
+            <ProjectLinks links={work.links} emphasizeFirst />
+            {work.repositoryNote && (
+              <p className="text-xs text-muted">{work.repositoryNote}</p>
+            )}
+          </div>
         )}
       </header>
 
@@ -117,63 +134,118 @@ export default function WorkDetail() {
         />
       </Reveal>
 
-      {/* Metadata strip: Role & Tools */}
+      {/* Role & Technologies summary strip */}
       <section
-        aria-label="Project details"
-        className="mt-12 grid gap-8 border-y border-border py-8 md:grid-cols-12"
+        aria-labelledby="section-role-contributions"
+        className="mt-12 grid gap-10 border-y border-border py-10 md:grid-cols-12"
       >
-        <div className="md:col-span-5">
-          <h2 className="text-xs font-medium uppercase tracking-[0.14em] text-muted">
-            Role &amp; Contributions
+        <div className="md:col-span-6">
+          <h2
+            id="section-role-contributions"
+            className="font-heading text-xl font-semibold tracking-tight text-foreground sm:text-2xl"
+          >
+            My Role &amp; Contributions
           </h2>
-          {work.role ? (
-            <p className="mt-3 text-sm font-medium text-foreground">{work.role}</p>
-          ) : (
-            <p className="mt-3 text-sm text-muted">Role details pending.</p>
-          )}
-          {work.contributions && work.contributions.length > 0 && (
-            <ul className="mt-3 space-y-1.5 text-sm text-muted">
+          {work.role && <p className="mt-2 text-sm font-medium text-primary">{work.role}</p>}
+          {work.contributions && work.contributions.length > 0 ? (
+            <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-muted sm:text-base">
               {work.contributions.map((item) => (
-                <li key={item} className="flex gap-2">
-                  <span className="text-primary" aria-hidden="true">
-                    ·
-                  </span>
+                <li key={item} className="flex items-start gap-3">
+                  <span
+                    className="mt-2 size-1.5 shrink-0 rounded-full bg-primary"
+                    aria-hidden="true"
+                  />
                   <span>{item}</span>
                 </li>
               ))}
             </ul>
+          ) : (
+            !work.role && <p className="mt-3 text-sm text-muted">Role details pending.</p>
           )}
         </div>
 
-        <div className="md:col-span-7">
-          <h2 className="text-xs font-medium uppercase tracking-[0.14em] text-muted">
-            Technologies &amp; Tools
-          </h2>
-          <TagList tags={work.tools} label="Technologies and tools" className="mt-3" />
+        <div className="flex flex-col gap-6 md:col-span-6">
+          <div>
+            <h2 className="text-xs font-medium uppercase tracking-[0.14em] text-muted">
+              {work.systemTools ? 'Frontend Technologies' : 'Technologies & Tools'}
+            </h2>
+            <TagList
+              tags={work.tools}
+              label={work.systemTools ? 'Frontend technologies' : 'Technologies and tools'}
+              className="mt-3"
+            />
+          </div>
+
+          {work.systemTools && work.systemTools.length > 0 && (
+            <div className="border-t border-border pt-6">
+              <h3 className="text-xs font-medium uppercase tracking-[0.14em] text-muted">
+                Overall System Technologies
+              </h3>
+              <TagList tags={work.systemTools} label="Overall system technologies" className="mt-3" />
+            </div>
+          )}
         </div>
       </section>
 
-      {/* Structured case study sections */}
-      <div className="mt-14 flex max-w-3xl flex-col gap-14">
-        {/* Problem statement */}
-        <Reveal>
-          <section aria-labelledby="section-problem">
+      {/* Team Collaboration breakdown (for collaborative projects) */}
+      {work.teamRoles && work.teamRoles.length > 0 && (
+        <Reveal className="mt-14">
+          <section aria-labelledby="section-team">
             <h2
-              id="section-problem"
+              id="section-team"
               className="font-heading text-2xl font-semibold tracking-tight text-foreground"
             >
-              Problem Statement
+              Team Collaboration
             </h2>
-            {work.problem ? (
-              <p className="mt-4 text-base leading-relaxed text-muted">{work.problem}</p>
-            ) : (
-              <p className="mt-4 rounded-(--radius-card) border border-dashed border-border bg-surface/50 px-5 py-4 text-sm text-muted">
-                Problem statement pending. Add the context and user challenges in{' '}
-                <code className="text-foreground">src/data/works/projects.ts</code>.
-              </p>
-            )}
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
+              Built as a collaborative capstone effort with clearly divided technical
+              responsibilities across the team.
+            </p>
+
+            <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3">
+              {work.teamRoles.map((member) => (
+                <div
+                  key={member.area}
+                  className={`flex flex-col rounded-(--radius-card) border p-5 transition-colors duration-(--transition-fast) ${
+                    member.isMyRole
+                      ? 'border-primary/50 bg-surface'
+                      : 'border-border bg-surface/60'
+                  }`}
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="font-heading text-base font-semibold text-foreground">
+                      {member.area}
+                    </h3>
+                    {member.isMyRole && (
+                      <span className="rounded-full border border-primary/40 bg-background/80 px-2.5 py-0.5 text-[11px] font-medium text-primary">
+                        My Role
+                      </span>
+                    )}
+                  </div>
+                  <p className="mt-2.5 text-sm leading-relaxed text-muted">{member.summary}</p>
+                </div>
+              ))}
+            </div>
           </section>
         </Reveal>
+      )}
+
+      {/* Structured detail sections */}
+      <div className="mt-14 flex max-w-3xl flex-col gap-14">
+        {/* Problem statement (shown when populated) */}
+        {work.problem && (
+          <Reveal>
+            <section aria-labelledby="section-problem">
+              <h2
+                id="section-problem"
+                className="font-heading text-2xl font-semibold tracking-tight text-foreground"
+              >
+                Problem Statement
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-muted">{work.problem}</p>
+            </section>
+          </Reveal>
+        )}
 
         {/* Key features / highlights */}
         {work.highlights && work.highlights.length > 0 && (
@@ -200,16 +272,16 @@ export default function WorkDetail() {
           </Reveal>
         )}
 
-        {/* Design & Development Process */}
-        <Reveal>
-          <section aria-labelledby="section-process">
-            <h2
-              id="section-process"
-              className="font-heading text-2xl font-semibold tracking-tight text-foreground"
-            >
-              Design &amp; Development Process
-            </h2>
-            {work.process && work.process.length > 0 ? (
+        {/* Design & Development Process (shown when populated) */}
+        {work.process && work.process.length > 0 && (
+          <Reveal>
+            <section aria-labelledby="section-process">
+              <h2
+                id="section-process"
+                className="font-heading text-2xl font-semibold tracking-tight text-foreground"
+              >
+                Design &amp; Development Process
+              </h2>
               <ol className="mt-6 space-y-6">
                 {work.process.map((step, index) => (
                   <li
@@ -226,14 +298,9 @@ export default function WorkDetail() {
                   </li>
                 ))}
               </ol>
-            ) : (
-              <p className="mt-4 rounded-(--radius-card) border border-dashed border-border bg-surface/50 px-5 py-4 text-sm text-muted">
-                Process documentation pending. Add research, wireframing, and implementation steps
-                in <code className="text-foreground">src/data/works/projects.ts</code>.
-              </p>
-            )}
-          </section>
-        </Reveal>
+            </section>
+          </Reveal>
+        )}
       </div>
 
       {/* Screenshots & Final Output gallery */}
@@ -269,10 +336,7 @@ export default function WorkDetail() {
 
       {/* Next project footer */}
       {nextWork && (
-        <nav
-          aria-label="Next project"
-          className="mt-20 border-t border-border pt-10"
-        >
+        <nav aria-label="Next project" className="mt-20 border-t border-border pt-10">
           <p className="text-xs font-medium uppercase tracking-[0.14em] text-muted">Next project</p>
           <Link
             to={getWorkPath(nextWork)}

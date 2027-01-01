@@ -30,6 +30,7 @@ export interface SiteConfig {
   }
   profileImage: {
     src: string
+    originalSrc: string
     alt: string
     width: number
     height: number
@@ -71,7 +72,8 @@ export const siteConfig: SiteConfig = {
     },
   },
   profileImage: {
-    src: '/images/profile/profile.png',
+    src: '/images/profile/profile-cutout.png',
+    originalSrc: '/images/profile/profile.png',
     alt: 'Portrait photograph of Alexandra Formentera',
     width: 1080,
     height: 1080,

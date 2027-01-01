@@ -1,5 +1,5 @@
 import { useCallback, useId, useMemo } from 'react'
-import { useSearchParams } from 'react-router'
+import { useLocation, useSearchParams } from 'react-router'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 
 import {
@@ -11,12 +11,14 @@ import {
   workCategories,
   type WorkFilter,
 } from '../data/works'
-import { getFilterTabId } from '../utils/works'
+import { getFilterTabId, type WorksLocationState } from '../utils/works'
 import CategoryFilter, { type FilterOption } from '../components/works/CategoryFilter'
 import WorksCategorySection from '../sections/WorksCategorySection'
 
 export default function Works() {
   const [searchParams, setSearchParams] = useSearchParams()
+  const location = useLocation()
+  const locationState = location.state as WorksLocationState | null
   const reduceMotion = useReducedMotion()
   const idPrefix = useId()
   const panelId = `${idPrefix}-panel`
@@ -64,20 +66,16 @@ export default function Works() {
   }, [activeFilter])
 
   return (
-    <div className="py-16 md:py-24">
+    <div className="py-12 md:py-20">
       {/* Editorial page header */}
       <header className="max-w-2xl">
-        <h1 className="font-heading text-4xl font-semibold tracking-tight text-foreground sm:text-5xl md:text-6xl">
+        <h1 className="font-heading text-[length:var(--text-page-title)] font-semibold leading-[1.12] tracking-tight text-foreground">
           Selected Works
         </h1>
-        <p className="mt-5 text-base leading-relaxed text-muted sm:text-lg">
-          A curated archive of frontend development projects, UI/UX case studies, and visual
-          communication pieces.
-        </p>
       </header>
 
       {/* Primary category navigation */}
-      <div className="mt-10 border-b border-border pb-4">
+      <div className="mt-8 border-b border-border pb-4">
         <CategoryFilter
           options={filterOptions}
           value={activeFilter}
@@ -111,6 +109,7 @@ export default function Works() {
                   items={items}
                   activeFilter={activeFilter}
                   showHeader={activeFilter === ALL_WORKS}
+                  initialCollectionSlug={locationState?.activeCollectionSlug}
                 />
               ))
             ) : (

@@ -11,8 +11,8 @@ export function parseAspectRatio(ratio: string): number {
 export interface WorksLocationState {
   fromFilter?: WorkFilter
   restoreScrollY?: number
-  /** Preserves the original filter/scroll when drilling into nested subcollections. */
-  parentScrollY?: number
+  /** Preserves the active Graphic Design collection when returning to the carousel. */
+  activeCollectionSlug?: string
 }
 
 export function getWorksPath(filter: WorkFilter | undefined): string {
